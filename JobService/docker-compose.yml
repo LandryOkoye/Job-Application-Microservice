@@ -1,0 +1,17 @@
+
+services:
+  db:
+    image: postgres:latest
+    container_name: job_postgres_db
+    environment:
+      POSTGRES_DB: job
+      POSTGRES_USER: landry
+      POSTGRES_PASSWORD: landry373
+    ports:
+      - "5432:5432"
+    volumes:
+      - job_pgdata:/var/lib/postgresql/data
+
+
+volumes:
+  job_pgdata: # defines a named volumes that the service and other services can make use of (e.g sharing files)
